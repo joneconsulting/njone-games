@@ -1,0 +1,22 @@
+{
+  "id": "pixel-ace",
+  "name": "PIXEL ACE",
+  "order": 1,
+  "platforms": ["iOS", "Android"],
+  "languages": ["ko", "en", "ja"],
+  "stores": { "appStore": null, "googlePlay": null },
+  "text": {
+    "ko": {
+      "tagline": "세로 화면에서 즐기는 네오 레트로 비행 슈팅 로그라이트입니다.",
+      "release": "2027년 2월 예정"
+    },
+    "en": {
+      "tagline": "A vertical neo-retro flight shooter roguelite.",
+      "release": "February 2027"
+    },
+    "ja": {
+      "tagline": "縦画面で遊ぶネオレトロ・フライトシューティング・ローグライトです。",
+      "release": "2027年2月予定"
+    }
+  }
+}

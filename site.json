@@ -1,0 +1,63 @@
+{
+  "baseUrl": "https://games.joneconsulting.co.kr",
+  "languages": ["ko", "en", "ja"],
+  "defaultLanguage": "ko",
+  "contactEmail": "inquiry@joneconsulting.co.kr",
+  "languageNames": { "ko": "한국어", "en": "English", "ja": "日本語" },
+  "text": {
+    "ko": {
+      "company": "(주)엔제이원컴퍼니",
+      "companyUrl": "https://www.joneconsulting.co.kr/",
+      "hubTitle": "게임",
+      "hubLead": "(주)엔제이원컴퍼니가 만든 게임입니다.",
+      "platforms": "플랫폼",
+      "release": "출시",
+      "languages": "지원 언어",
+      "support": "고객 지원",
+      "supportBody": "게임 이용, 결제, 계정 관련 문의는 {email}로 보내 주세요. 사용 중인 기기 종류와 게임 버전을 함께 적어 주시면 빠르게 확인할 수 있습니다.",
+      "policies": "개인정보처리방침 · 이용약관",
+      "privacy": "개인정보처리방침",
+      "terms": "이용약관",
+      "notYetPosted": "출시 전에 이 페이지에 게시합니다. 문의: {email}",
+      "stores": "다운로드",
+      "comingSoon": "출시 예정",
+      "allGames": "게임 목록"
+    },
+    "en": {
+      "company": "NJONE Company Co., Ltd.",
+      "companyUrl": "https://www.joneconsulting.co.kr/en/",
+      "hubTitle": "Games",
+      "hubLead": "Games by NJONE Company Co., Ltd.",
+      "platforms": "Platforms",
+      "release": "Release",
+      "languages": "Languages",
+      "support": "Support",
+      "supportBody": "For gameplay, purchase, or account questions, email {email}. Please include your device model and game version so we can help you faster.",
+      "policies": "Privacy Policy · Terms of Service",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "notYetPosted": "This will be posted here before release. Contact: {email}",
+      "stores": "Download",
+      "comingSoon": "Coming soon",
+      "allGames": "All games"
+    },
+    "ja": {
+      "company": "NJONE Company Co., Ltd.",
+      "companyUrl": "https://www.joneconsulting.co.kr/en/",
+      "hubTitle": "ゲーム",
+      "hubLead": "NJONE Company Co., Ltd. のゲームです。",
+      "platforms": "プラットフォーム",
+      "release": "リリース",
+      "languages": "対応言語",
+      "support": "サポート",
+      "supportBody": "ゲームのプレイ、購入、アカウントに関するお問い合わせは {email} までお送りください。お使いの端末の機種とゲームのバージョンを添えていただくと、より早く対応できます。",
+      "policies": "プライバシーポリシー · 利用規約",
+      "privacy": "プライバシーポリシー",
+      "terms": "利用規約",
+      "notYetPosted": "リリース前にこのページに掲載します。お問い合わせ: {email}",
+      "stores": "ダウンロード",
+      "comingSoon": "近日公開",
+      "allGames": "ゲーム一覧"
+    }
+  }
+}
