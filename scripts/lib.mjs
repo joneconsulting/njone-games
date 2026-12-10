@@ -259,10 +259,22 @@ ${urls.join('\n')}
 `;
 }
 
+export function renderRobots(site) {
+  return `User-agent: *
+Allow: /
+
+Sitemap: ${site.baseUrl}/sitemap.xml
+`;
+}
+
 /** 전체 사이트: { 'dist 기준 경로': 'HTML' }. contentOf(id, doc, lang) → 문자열 | null */
 export function buildSite(site, games, contentOf) {
   const sorted = [...games].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
-  const files = { '404.html': render404(site), 'sitemap.xml': renderSitemap(site, sorted) };
+  const files = {
+    '404.html': render404(site),
+    'sitemap.xml': renderSitemap(site, sorted),
+    'robots.txt': renderRobots(site),
+  };
   for (const lang of site.languages) {
     files[outputFile(site, lang)] = renderHub(site, sorted, lang);
     for (const game of sorted) {

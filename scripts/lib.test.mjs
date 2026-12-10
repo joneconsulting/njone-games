@@ -34,9 +34,9 @@ test('기본 언어는 루트, 나머지 언어는 하위 폴더', () => {
   assert.equal(outputFile(site, 'en'), 'en/index.html');
 });
 
-test('게임 하나 × 언어 3개 → 허브·소개·방침·약관 12쪽 + 404 + sitemap', () => {
+test('게임 하나 × 언어 3개 → 허브·소개·방침·약관 12쪽 + 404 + sitemap + robots', () => {
   const files = buildSite(site, [pixelAce], noContent);
-  assert.equal(Object.keys(files).length, 14);
+  assert.equal(Object.keys(files).length, 15);
   for (const path of [
     'index.html',
     'en/index.html',
@@ -52,7 +52,7 @@ test('게임 하나 × 언어 3개 → 허브·소개·방침·약관 12쪽 + 40
 test('새 게임은 JSON 하나만 추가하면 모든 언어 페이지와 허브 카드가 생긴다', () => {
   const next = { ...pixelAce, id: 'next-game', name: 'NEXT GAME', order: 2 };
   const files = buildSite(site, [next, pixelAce], noContent);
-  assert.equal(Object.keys(files).length, 23); // 허브 3 + 게임 2 × 언어 3 × 3쪽 + 404 + sitemap
+  assert.equal(Object.keys(files).length, 24); // 허브 3 + 게임 2 × 언어 3 × 3쪽 + 404 + sitemap + robots
   assert.ok(files['ja/next-game/terms/index.html']);
   const hub = files['index.html'];
   assert.ok(hub.indexOf('/pixel-ace/') < hub.indexOf('/next-game/'), 'order 순 정렬');
@@ -78,6 +78,12 @@ test('방침 원문이 없으면 출시 전 게시 안내, 있으면 그대로 �
   const html = renderDoc(site, pixelAce, 'ko', 'terms', '<h2>제1조</h2>\n');
   assert.ok(html.includes('<h2>제1조</h2>'));
   assert.ok(html.includes('<h1>이용약관</h1>'));
+});
+
+test('robots.txt는 전체 허용 + sitemap 절대 주소', () => {
+  const robots = buildSite(site, [pixelAce], noContent)['robots.txt'];
+  assert.ok(robots.includes('User-agent: *\nAllow: /'));
+  assert.ok(robots.includes('Sitemap: https://games.joneconsulting.co.kr/sitemap.xml'));
 });
 
 test('텍스트는 이스케이프하고 {email}만 링크로 바꾼다', () => {
