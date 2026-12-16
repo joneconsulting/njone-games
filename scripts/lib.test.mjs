@@ -132,6 +132,7 @@ test('SkyRoute has localized game, privacy and terms pages in every hub language
     for (const doc of ['privacy', 'terms']) {
       assert.ok(page.includes(`href="${path}${doc}/"`));
       const html = files[outputFile(site, lang, game.id + '/' + doc)];
+      assert.match(html, /<time datetime="\d{4}-\d{2}-\d{2}">/);
       assert.ok(html.includes('mailto:' + site.contactEmail));
       assert.ok(html.includes(path + (doc === 'privacy' ? 'terms' : 'privacy') + '/'));
       assert.ok(html.includes(site.text[lang].company));
