@@ -1,0 +1,29 @@
+{
+  "id": "skyroute",
+  "name": "SkyRoute",
+  "order": 2,
+  "platforms": ["iOS", "Android"],
+  "languages": ["ko", "en"],
+  "stores": { "appStore": null, "googlePlay": null },
+  "cover": "/assets/skyroute/airport.webp",
+  "text": {
+    "ko": {
+      "tagline": "활주로까지 비행 경로를 그리고, 공항에서 도시까지 화물을 배달하세요.",
+      "release": "출시일 미정",
+      "intro": "인천에서 시드니까지 9개 공항을 여행하세요. 착륙 모드에서는 비행기가 서로 부딪히지 않도록 항로를 그립니다. 배송 모드에서는 착륙한 화물기의 짐을 트럭에 싣고, 연료와 도로 상황을 살피며 목적지까지 길을 잇습니다.",
+      "supportBody": "도움이 필요하시면 {email}로 기기 모델, 게임 버전, 문제가 발생한 스테이지와 재현 방법을 알려 주세요."
+    },
+    "en": {
+      "tagline": "Guide planes to the runway, then deliver cargo from the airport to the city.",
+      "release": "Date to be announced",
+      "intro": "Travel from Incheon to Sydney across nine airports. In Landing mode, draw flight paths that keep planes safely apart. In Delivery mode, load the cargo onto a truck and plan a route through town while watching fuel and road conditions.",
+      "supportBody": "For help, email {email} with your device model, game version, stage and steps to reproduce the problem."
+    },
+    "ja": {
+      "tagline": "滑走路までの航路を描き、空港から街へ荷物を届けましょう。",
+      "release": "発売日未定",
+      "intro": "仁川からシドニーまで、9つの空港を巡ります。着陸モードでは飛行機同士が衝突しないように航路を描きます。配送モードでは貨物機からトラックに荷物を積み替え、燃料と道路状況を確認しながら目的地までのルートを決めます。",
+      "supportBody": "お問い合わせは {email} まで、端末の機種、ゲームのバージョン、ステージ、問題の再現手順を添えてお送りください。"
+    }
+  }
+}

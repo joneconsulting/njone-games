@@ -173,8 +173,14 @@ export function renderGame(site, game, lang) {
   const g = game.text[lang];
   const langs = game.languages.map((l) => site.languageNames[l]).join(' · ');
   const stores = storeLinks(game);
-  const body = `      <h1>${esc(game.name)}</h1>
+  const cover = game.cover ? `<img class="game-cover" src="${esc(game.cover)}" alt="" />` : '';
+  const policyLinks = DOCS.map(
+    (doc) => `<a href="${pagePath(site, lang, game.id + '/' + doc)}">${esc(t[doc])}</a>`,
+  );
+  const body = `      ${cover}<h1>${esc(game.name)}</h1>
       <p class="lead">${esc(g.tagline)}</p>
+      ${g.intro ? `<nav class="game-links" aria-label="${esc(t.policies)}">${policyLinks.join('')}</nav>` : ''}
+      ${g.intro ? `<p>${esc(g.intro)}</p>` : ''}
 
       <h2>${esc(t.release)}</h2>
       <dl>
@@ -189,13 +195,9 @@ export function renderGame(site, game, lang) {
       </dl>
 
       <h2>${esc(t.support)}</h2>
-      <p>${withEmail(t.supportBody, site.contactEmail)}</p>
+      <p>${withEmail(g.supportBody ?? t.supportBody, site.contactEmail)}</p>
 
-      <h2>${esc(t.policies)}</h2>
-      <ul>
-        <li><a href="${pagePath(site, lang, `${game.id}/privacy`)}">${esc(t.privacy)}</a></li>
-        <li><a href="${pagePath(site, lang, `${game.id}/terms`)}">${esc(t.terms)}</a></li>
-      </ul>`;
+      ${g.intro ? '' : `<h2>${esc(t.policies)}</h2><ul>${policyLinks.map((a) => `<li>${a}</li>`).join('')}</ul>`}`;
   return layout(site, lang, game.id, `${game.name} · ${t.company}`, g.tagline, body);
 }
 

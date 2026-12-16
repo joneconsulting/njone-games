@@ -116,3 +116,25 @@ test('site.json 필수 문구가 빠지면 거부한다', () => {
   assert.ok(errors.includes('text.ja.terms'));
   assert.ok(errors.includes('defaultLanguage'));
 });
+
+test('SkyRoute has localized game, privacy and terms pages in every hub language', () => {
+  const game = JSON.parse(readFileSync(new URL('games/skyroute.json', root), 'utf8'));
+  const files = buildSite(site, [pixelAce, game], (id, doc, lang) =>
+    id === game.id
+      ? readFileSync(new URL(`content/${id}/${doc}.${lang}.html`, root), 'utf8')
+      : null,
+  );
+  for (const lang of site.languages) {
+    const path = pagePath(site, lang, game.id);
+    assert.ok(files[outputFile(site, lang)].includes(`href="${path}"`));
+    const page = files[outputFile(site, lang, game.id)];
+    assert.ok(page.includes(game.cover));
+    for (const doc of ['privacy', 'terms']) {
+      assert.ok(page.includes(`href="${path}${doc}/"`));
+      const html = files[outputFile(site, lang, game.id + '/' + doc)];
+      assert.ok(html.includes('mailto:' + site.contactEmail));
+      assert.ok(html.includes(path + (doc === 'privacy' ? 'terms' : 'privacy') + '/'));
+      assert.ok(html.includes(site.text[lang].company));
+    }
+  }
+});
